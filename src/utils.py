@@ -42,6 +42,11 @@ def calculate_metrics(sim_result):
     
     # Primary metric
     ise = np.sum(errors**2) * dt
+    mae = np.mean(np.abs(errors))
+    mse = np.mean(errors**2)
+    rmse = np.sqrt(mse)
+    denominator = max(abs(setpoint), 1e-12)
+    mape = np.mean(np.abs(errors) / denominator) * 100
     
     # Overshoot
     overshoot = max(0, (measurements.max() - setpoint) / setpoint * 100)
@@ -57,6 +62,10 @@ def calculate_metrics(sim_result):
     
     return {
         'ISE': float(ise),
+        'MAE': float(mae),
+        'MSE': float(mse),
+        'RMSE': float(rmse),
+        'MAPE (%)': float(mape),
         'Overshoot (%)': float(overshoot),
         'Rise Time': float(rise_time),
         'Settling Time': float(settle_time),

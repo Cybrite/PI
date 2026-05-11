@@ -55,6 +55,10 @@ def main():
     baseline_metrics = calculate_metrics(baseline_sim)
     
     print(f"  ISE (Baseline): {baseline_metrics['ISE']:.6f}")
+    print(f"  MAE (Baseline): {baseline_metrics['MAE']:.6f}")
+    print(f"  MSE (Baseline): {baseline_metrics['MSE']:.6f}")
+    print(f"  RMSE (Baseline): {baseline_metrics['RMSE']:.6f}")
+    print(f"  MAPE (Baseline): {baseline_metrics['MAPE (%)']:.2f}%")
     print(f"  Overshoot: {baseline_metrics['Overshoot (%)']:.2f}%")
     
     # Dictionary to store all results
@@ -86,6 +90,10 @@ def main():
     print(f"    Optimized Kp: {nr_result['kp']:.6f}")
     print(f"    Optimized Ki: {nr_result['ki']:.6f}")
     print(f"    ISE: {nr_metrics['ISE']:.6f} ({nr_improvement:+.1f}%)")
+    print(f"    MAE: {nr_metrics['MAE']:.6f}")
+    print(f"    MSE: {nr_metrics['MSE']:.6f}")
+    print(f"    RMSE: {nr_metrics['RMSE']:.6f}")
+    print(f"    MAPE: {nr_metrics['MAPE (%)']:.2f}%")
     print(f"    Overshoot: {nr_metrics['Overshoot (%)']:.2f}%")
     
     all_results['sim']['Newton-Raphson'] = nr_sim
@@ -118,6 +126,10 @@ def main():
     print(f"    Optimized Kp: {de_result['kp']:.6f}")
     print(f"    Optimized Ki: {de_result['ki']:.6f}")
     print(f"    ISE: {de_metrics['ISE']:.6f} ({de_improvement:+.1f}%)")
+    print(f"    MAE: {de_metrics['MAE']:.6f}")
+    print(f"    MSE: {de_metrics['MSE']:.6f}")
+    print(f"    RMSE: {de_metrics['RMSE']:.6f}")
+    print(f"    MAPE: {de_metrics['MAPE (%)']:.2f}%")
     print(f"    Overshoot: {de_metrics['Overshoot (%)']:.2f}%")
     
     all_results['sim']['Differential Evolution'] = de_sim
@@ -150,6 +162,10 @@ def main():
     print(f"    Optimized Kp: {rl_result['kp']:.6f}")
     print(f"    Optimized Ki: {rl_result['ki']:.6f}")
     print(f"    ISE: {rl_metrics['ISE']:.6f} ({rl_improvement:+.1f}%)")
+    print(f"    MAE: {rl_metrics['MAE']:.6f}")
+    print(f"    MSE: {rl_metrics['MSE']:.6f}")
+    print(f"    RMSE: {rl_metrics['RMSE']:.6f}")
+    print(f"    MAPE: {rl_metrics['MAPE (%)']:.2f}%")
     print(f"    Overshoot: {rl_metrics['Overshoot (%)']:.2f}%")
     
     all_results['sim']['Reinforcement Learning'] = rl_sim
@@ -180,15 +196,15 @@ def main():
     print("SUMMARY COMPARISON TABLE")
     print("=" * 80)
     
-    print("\n{:<25} {:<12} {:<12} {:<12} {:<15}".format(
-        "Method", "Kp", "Ki", "ISE", "Overshoot (%)"))
+    print("\n{:<25} {:<12} {:<12} {:<12} {:<12} {:<12} {:<12} {:<15}".format(
+        "Method", "Kp", "Ki", "ISE", "MAE", "MSE", "RMSE", "Overshoot (%)"))
     print("-" * 80)
     
     for method in ['Newton-Raphson', 'Differential Evolution', 'Reinforcement Learning']:
         params = all_results['params'][method]
         metrics = all_results['metrics'][method]
-        print("{:<25} {:<12.6f} {:<12.6f} {:<12.6f} {:<15.2f}".format(
-            method, params['kp'], params['ki'], metrics['ISE'], metrics['Overshoot (%)']))
+        print("{:<25} {:<12.6f} {:<12.6f} {:<12.6f} {:<12.6f} {:<12.6f} {:<12.6f} {:<15.2f}".format(
+            method, params['kp'], params['ki'], metrics['ISE'], metrics['MAE'], metrics['MSE'], metrics['RMSE'], metrics['Overshoot (%)']))
     
     # ===== EXPORT RESULTS =====
     print("\n" + "=" * 80)
@@ -199,7 +215,7 @@ def main():
     csv_path = RESULTS_DIR / "results_summary.csv"
     with open(csv_path, 'w', newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(['Method', 'Kp', 'Ki', 'ISE', 'Overshoot (%)', 
+        writer.writerow(['Method', 'Kp', 'Ki', 'ISE', 'MAE', 'MSE', 'RMSE', 'MAPE (%)', 'Overshoot (%)', 
                         'Rise Time', 'Settling Time', 'Steady-State Error'])
         
         for method in ['Newton-Raphson', 'Differential Evolution', 'Reinforcement Learning']:
@@ -210,6 +226,10 @@ def main():
                 f"{params['kp']:.6f}",
                 f"{params['ki']:.6f}",
                 f"{metrics['ISE']:.6f}",
+                f"{metrics['MAE']:.6f}",
+                f"{metrics['MSE']:.6f}",
+                f"{metrics['RMSE']:.6f}",
+                f"{metrics['MAPE (%)']:.2f}",
                 f"{metrics['Overshoot (%)']:.2f}",
                 f"{metrics['Rise Time']:.4f}",
                 f"{metrics['Settling Time']:.4f}",
@@ -227,6 +247,10 @@ def main():
                      key=lambda m: all_results['metrics'][m]['ISE'])
     print(f"\n✓ Best performing method: {best_method}")
     print(f"  ISE: {all_results['metrics'][best_method]['ISE']:.6f}")
+    print(f"  MAE: {all_results['metrics'][best_method]['MAE']:.6f}")
+    print(f"  MSE: {all_results['metrics'][best_method]['MSE']:.6f}")
+    print(f"  RMSE: {all_results['metrics'][best_method]['RMSE']:.6f}")
+    print(f"  MAPE: {all_results['metrics'][best_method]['MAPE (%)']:.2f}%")
     print(f"  Improvement vs baseline: {(baseline_metrics['ISE'] - all_results['metrics'][best_method]['ISE']) / baseline_metrics['ISE'] * 100:.1f}%")
     
     print(f"\n✓ All results saved to: {RESULTS_DIR.absolute()}")

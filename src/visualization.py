@@ -89,15 +89,15 @@ def plot_comparison_all(results_dict, save_path=None):
 
 def plot_metrics_bars(metrics_dict, save_path=None):
     """Compare metrics across methods"""
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    fig, axes = plt.subplots(2, 3, figsize=(18, 10))
     fig.suptitle('Performance Metrics Comparison', fontsize=14, fontweight='bold')
     
-    metrics_to_plot = ['ISE', 'Overshoot (%)', 'Rise Time', 'Settling Time']
+    metrics_to_plot = ['ISE', 'MAE', 'MSE', 'RMSE', 'MAPE (%)', 'Overshoot (%)']
     methods = list(metrics_dict.keys())
     colors = plt.cm.Set2(np.linspace(0, 1, len(methods)))
     
     for idx, metric in enumerate(metrics_to_plot):
-        ax = axes[idx // 2, idx % 2]
+        ax = axes[idx // 3, idx % 3]
         values = [metrics_dict[m].get(metric, 0) for m in methods]
         
         bars = ax.bar(range(len(methods)), values, color=colors, alpha=0.7, edgecolor='black')
